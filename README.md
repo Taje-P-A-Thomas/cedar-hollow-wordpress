@@ -1,15 +1,16 @@
 # Cedar Hollow
 
-WordPress theme files for the Cedar Hollow site.
+WordPress theme files and design code for the Cedar Hollow site.
 
 ## Contents
 
-- `neve/` - the Neve theme, version 4.2.21
-
-## Note
-
-This is the Neve theme as exported. It contains no files named after Cedar Hollow. The site's own design and content probably live in its WordPress database, which is not in this repo.
+- `neve/` - the Neve theme, version 4.2.21 (the base theme)
+- `mu-plugins/zz-cedar-hollow-refresh.php` - the site's refreshed look, layered on Neve: deep-green gradient hero with high-contrast cream text, Fraunces + Inter type, a one-line navigation menu, rounded phone-friendly buttons, polished feature cards, contrast fixes and a green-house favicon
 
 ## Install
 
-Copy `neve` into `wp-content/themes/`, then activate **Neve** under Appearance > Themes.
+Copy `neve` into `wp-content/themes/` and activate **Neve** under Appearance > Themes, then copy `mu-plugins/zz-cedar-hollow-refresh.php` into `wp-content/mu-plugins/`. WordPress loads the mu-plugin automatically; it hooks late so its styles win, and touches no theme file.
+
+## Note
+
+The base Neve theme carries no Cedar Hollow files; the site's design now lives in the mu-plugin above (plus any customizer settings in the WordPress database, which is not in this repo).
