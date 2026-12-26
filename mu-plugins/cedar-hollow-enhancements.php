@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Cedar Hollow portfolio polish
+ * Plugin Name: Cedar Hollow enhancements
  * Description: A search description and a concept-site label. Built by Taje Thomas.
  * Version: 1.0.0
  * Author: Taje Thomas
