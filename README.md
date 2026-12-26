@@ -1,5 +1,7 @@
 # Cedar Hollow
 
+![CI](https://github.com/Taje-P-A-Thomas/cedar-hollow-wordpress/actions/workflows/ci.yml/badge.svg)
+
 WordPress theme files and design code for the Cedar Hollow site.
 
 ## Contents
