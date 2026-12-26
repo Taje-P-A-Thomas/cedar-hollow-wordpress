@@ -14,3 +14,7 @@ Copy `neve` into `wp-content/themes/` and activate **Neve** under Appearance > T
 ## Note
 
 The base Neve theme carries no Cedar Hollow files; the site's design now lives in the mu-plugin above (plus any customizer settings in the WordPress database, which is not in this repo).
+
+## Portfolio polish (mu-plugin)
+
+`mu-plugins/taje-cedarhollow-polish.php` adds a search description and social preview tags, and a short "Concept site" note in the footer saying the site is a portfolio piece with sample names and prices. Copy it into `wp-content/mu-plugins/`.
