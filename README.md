@@ -1,22 +1,53 @@
-# Cedar Hollow
+# Cedar Hollow Residents' Association (concept WordPress site)
 
 ![CI](https://github.com/Taje-P-A-Thomas/cedar-hollow-wordpress/actions/workflows/ci.yml/badge.svg)
 
-WordPress theme files and design code for the Cedar Hollow site.
+Custom WordPress code for **Cedar Hollow Residents' Association**, a residents' association site with online dues, news, events, a members' forum and a gallery. It is a concept site: the association, people and details are made up, and it runs on sample data.
 
-## Contents
+**Live site:** https://cedarhollow.42web.io
 
-- `neve/` - the Neve theme, version 4.2.21 (the base theme)
-- `mu-plugins/zz-cedar-hollow-refresh.php` - the site's refreshed look, layered on Neve: deep-green gradient hero with high-contrast cream text, Fraunces + Inter type, a one-line navigation menu, rounded phone-friendly buttons, polished feature cards, contrast fixes and a green-house favicon
+Built by Taje Thomas.
+
+## Features
+
+- Refreshed look that keeps the forest-green and Fraunces identity: a deep-green gradient hero with high-contrast cream text, Fraunces and Inter type
+- One-line navigation menu, rounded phone-friendly buttons and bigger tap targets
+- Polished feature cards, contrast fixes and a green-house favicon
+- Search description, social preview tags and a "Concept site" note on every page
+- On the live site (stock plugins, not in this repo): online dues, news and events, a members-only forum, resident login and a photo slideshow
+
+## Stack
+
+WordPress · Neve theme 4.2.21 (installed on the host) · PHP 7.4+ · CSS · MySQL · InfinityFree hosting
+
+## What's custom and what's stock
+
+- **Custom (in this repo):** two must-use plugins, about 140 lines in all: `mu-plugins/zz-cedar-hollow-refresh.php` (the refreshed look, layered on Neve; it hooks late so its styles win and touches no theme file) and `mu-plugins/cedar-hollow-enhancements.php` (search description, social preview tags and the concept note).
+- **Stock (not in this repo):** WordPress itself, the **Neve theme, version 4.2.21** (free from wordpress.org, by ThemeIsle), and the member, forum, dues and MetaSlider plugins installed on the host. Earlier versions of this repo carried a full copy of Neve (about 99,000 lines); it was removed because none of it is Cedar Hollow's own code, and the live site is unaffected. The site's colours and menus also live in Neve's Customizer settings in the WordPress database, which is not in this repo.
+
+## Folder layout
+
+```
+mu-plugins/
+  zz-cedar-hollow-refresh.php     refreshed look, layered on Neve
+  cedar-hollow-enhancements.php   search description and concept note
+tests/                            PHP tests (php tests/run.php)
+phpcs.xml.dist                    PHPCS rules
+composer.json, composer.lock      PHPCS and the WordPress standard
+```
 
 ## Install
 
-Copy `neve` into `wp-content/themes/` and activate **Neve** under Appearance > Themes, then copy `mu-plugins/zz-cedar-hollow-refresh.php` into `wp-content/mu-plugins/`. WordPress loads the mu-plugin automatically; it hooks late so its styles win, and touches no theme file.
+1. Install **Neve 4.2.21** from Appearance > Themes > Add New (or wordpress.org) and activate it.
+2. Copy both files in `mu-plugins/` into `wp-content/mu-plugins/`. WordPress loads them automatically.
 
-## Note
+## Checks
 
-The base Neve theme carries no Cedar Hollow files; the site's design now lives in the mu-plugin above (plus any customizer settings in the WordPress database, which is not in this repo).
+```bash
+composer install         # PHP_CodeSniffer with the WordPress coding standard
+vendor/bin/phpcs         # WordPress-Extra rules on the custom code (see phpcs.xml.dist)
+vendor/bin/phpcbf        # fixes formatting automatically
+php tests/run.php        # the tests in tests/
+```
 
-## Site enhancements (mu-plugin)
-
-`mu-plugins/cedar-hollow-enhancements.php` adds a search description and social preview tags, and a short "Concept site" note in the footer saying the site is a portfolio piece with sample names and prices. Copy it into `wp-content/mu-plugins/`.
+GitHub Actions runs a PHP syntax check (PHP 7.4 and 8.3), PHPCS and the tests on every push to main and every pull request (the CI badge above). The tests check that every PHP file stops at once when it is opened directly.
