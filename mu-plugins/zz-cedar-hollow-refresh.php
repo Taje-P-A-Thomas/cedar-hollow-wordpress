@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cedar Hollow — Refresh (look, nav, contrast, mobile)
  * Description: Refreshes the look (keeps the forest-green + Fraunces identity): richer hero with proper contrast, one-line menu, bigger phone tap targets, polished cards and buttons. Self-contained; edits no other files.
- * Version: 1.0.0
+ * Version: 1.0.1
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
@@ -15,7 +15,10 @@ add_action(
 	function () {
 		echo '<link rel="preconnect" href="https://fonts.googleapis.com">';
 		echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
-		echo '<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">'; // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- printed right after the preconnect hints so the fonts start loading early.
+		$fonts = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap';
+		// Loaded without holding up the first paint; the noscript copy covers browsers without scripts.
+		echo '<link rel="preload" as="style" href="' . esc_url( $fonts ) . '" onload="this.onload=null;this.rel=\'stylesheet\'">'; // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- printed right after the preconnect hints so the fonts start loading early.
+		echo '<noscript><link href="' . esc_url( $fonts ) . '" rel="stylesheet"></noscript>'; // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- fallback for the line above.
 
 		$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
 		. '<rect width="64" height="64" rx="14" fill="#184a2d"/>'
