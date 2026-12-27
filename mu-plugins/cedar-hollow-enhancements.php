@@ -4,6 +4,8 @@
  * Description: A search description, a concept-site label, a tidier phone header and a My Account page that shows one form at a time. Built by Taje Thomas.
  * Version: 1.1.0
  * Author: Taje Thomas
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

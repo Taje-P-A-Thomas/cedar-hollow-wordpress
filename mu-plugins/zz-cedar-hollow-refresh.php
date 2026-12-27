@@ -3,6 +3,8 @@
  * Plugin Name: Cedar Hollow — Refresh (look, nav, contrast, mobile)
  * Description: Refreshes the look (keeps the forest-green + Fraunces identity): richer hero with proper contrast, one-line menu, bigger phone tap targets, polished cards and buttons. Self-contained; edits no other files.
  * Version: 1.0.0
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
