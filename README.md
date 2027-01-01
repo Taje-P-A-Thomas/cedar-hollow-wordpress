@@ -23,7 +23,7 @@ WordPress · Neve theme 4.2.21 (installed on the host) · PHP 7.4+ · CSS · MyS
 
 ## What's custom and what's stock
 
-- **Custom (in this repo):** three must-use plugins: `mu-plugins/cedar-hollow-at-a-glance.php` (the dashboard widget) and, about 290 lines in all, `mu-plugins/zz-cedar-hollow-refresh.php` (the refreshed look, layered on Neve; it hooks late so its styles win and touches no theme file) and `mu-plugins/cedar-hollow-enhancements.php` (search description, social preview tags, the concept note, a tidier phone header, a My Account page that shows one form at a time, and lighter pages: plugin files such as the events calendar and forum load only on pages that use them, web fonts and the second and third slideshow photos load after the first paint, and the slideshow reads as a proper list to screen readers).
+- **Custom (in this repo):** four must-use plugins: `mu-plugins/cedar-hollow-at-a-glance.php` (the dashboard widget), `mu-plugins/cedar-hollow-members-pages.php` (a note that tells visitors why a residents-only page sent them home and links to log in or join, the login, sign-up and dues forms in the site's greens, and a current footer year) and, about 290 lines in all, `mu-plugins/zz-cedar-hollow-refresh.php` (the refreshed look, layered on Neve; it hooks late so its styles win and touches no theme file) and `mu-plugins/cedar-hollow-enhancements.php` (search description, social preview tags, the concept note, a tidier phone header, a My Account page that shows one form at a time, and lighter pages: plugin files such as the events calendar and forum load only on pages that use them, web fonts and the second and third slideshow photos load after the first paint, and the slideshow reads as a proper list to screen readers).
 - **Stock (not in this repo):** WordPress itself, the **Neve theme, version 4.2.21** (free from wordpress.org, by ThemeIsle), and the member, forum, dues and MetaSlider plugins installed on the host. Earlier versions of this repo carried a full copy of Neve (about 99,000 lines); it was removed because none of it is Cedar Hollow's own code, and the live site is unaffected. The site's colours and menus also live in Neve's Customizer settings in the WordPress database, which is not in this repo.
 
 ## Folder layout
@@ -33,6 +33,7 @@ mu-plugins/
   cedar-hollow-at-a-glance.php   the dashboard widget
   zz-cedar-hollow-refresh.php     refreshed look, layered on Neve
   cedar-hollow-enhancements.php   search description, concept note, phone header, My Account tabs, lighter pages
+  cedar-hollow-members-pages.php  residents-only note, green member forms, footer year
 tests/                            PHP tests (php tests/run.php)
 phpcs.xml.dist                    PHPCS rules
 composer.json, composer.lock      PHPCS and the WordPress standard
@@ -41,7 +42,7 @@ composer.json, composer.lock      PHPCS and the WordPress standard
 ## Install
 
 1. Install **Neve 4.2.21** from Appearance > Themes > Add New (or wordpress.org) and activate it.
-2. Copy the three files in `mu-plugins/` into `wp-content/mu-plugins/`. WordPress loads them automatically.
+2. Copy the four files in `mu-plugins/` into `wp-content/mu-plugins/`. WordPress loads them automatically.
 
 ## Checks
 
