@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cedar Hollow members pages
  * Description: Tells visitors why a residents-only page sent them to the home page and how to get in, puts the login, sign-up and dues forms in the association's greens, and keeps the footer year current. Built by Taje Thomas.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Taje Thomas
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -62,11 +62,12 @@ li.arm_active .arm_setup_check_circle{background:#2f7d4f!important;color:#fff!im
 li.arm_active .arm_setup_check_circle i{color:#fff!important;opacity:1!important}
 .arm_setup_summary_text{background:#f5f2ea!important;border:1px solid #e4ebe4!important;border-radius:14px!important;padding:16px 20px!important;color:#222a24!important}
 .arm_setup_summary_text strong{color:#184a2d!important}
-form[class*="arm_"] a,[class*="arm_login_links"] a,[class*="arm_registration_link"] a{color:#245639!important}
+main [class*="arm"] a{color:#245639!important;font-weight:600}
 form[class*="arm_"] button[type="submit"],form[class*="arm_"] .arm-df__form-control-submit-btn{background:#184a2d!important;border:2px solid #184a2d!important;color:#fff!important;border-radius:999px!important;min-height:50px;font-weight:600!important}
 form[class*="arm_"] button[type="submit"]:hover,form[class*="arm_"] button[type="submit"]:focus-visible{background:#0e3420!important;border-color:#0e3420!important}
 form[class*="arm_"] input:focus{border-bottom-color:#2f7d4f!important;box-shadow:0 1px 0 0 #2f7d4f!important}
 form[class*="arm_"] input[type="checkbox"]:checked,form[class*="arm_"] input[type="radio"]:checked{accent-color:#2f7d4f}
+footer .component-wrap::after{content:"\00A9  Cedar Hollow Residents' Association <?php echo (int) wp_date( 'Y' ); ?> \00B7  Designed and Developed by Tajé Pierre André Thomas"!important}
 </style>
 		<?php
 	},
@@ -86,7 +87,9 @@ add_action(
 	if(!foot || !document.createTreeWalker) return;
 	var walk = document.createTreeWalker(foot, NodeFilter.SHOW_TEXT, null), n;
 	while((n = walk.nextNode())){
-		if(/Association\s+20\d\d/.test(n.nodeValue)){ n.nodeValue = n.nodeValue.replace(/(Association\s+)20\d\d/, '$1' + year); }
+		// The year sits after "Association", or starts its own line before "· Built by".
+		if(/Association\s+20\d\d|^\s*20\d\d\s*·/.test(n.nodeValue)){ n.nodeValue = n.nodeValue.replace(/(Association\s+|^\s*)20\d\d/, '$1' + year); }
+		if(/Built by Taje Thomas/.test(n.nodeValue)){ n.nodeValue = n.nodeValue.replace(/Built by Taje Thomas/, 'Designed and Developed by Tajé Pierre André Thomas'); }
 	}
 })();
 </script>

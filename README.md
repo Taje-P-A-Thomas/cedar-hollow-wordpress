@@ -6,7 +6,7 @@ Custom WordPress code for **Cedar Hollow Residents' Association**, a residents' 
 
 **Live site:** https://cedarhollow.42web.io
 
-Built by Taje Thomas.
+Designed and Developed by Tajé Pierre André Thomas.
 
 ## Features
 
